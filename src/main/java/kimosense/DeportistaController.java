@@ -1,4 +1,4 @@
-package kimosense.demo;
+package kimosense;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
