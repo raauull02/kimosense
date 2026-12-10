@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Nueva alerta')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+<main>
+    <h1>Crear alerta</h1>
+    <p class="sub">La fecha de emision se pone automaticamente y la alerta se crea como pendiente de leer.</p>
+
+    <div class="aviso error" th:if="${error != null}" th:text="${error}"></div>
+
+    <form class="formulario" th:action="@{/web/alertas}" method="post">
+        <label>Tipo
+            <input type="text" name="tipo" list="tipos" th:value="${alerta.tipo}" placeholder="FUERZA"/>
+            <datalist id="tipos">
+                <option value="FUERZA"></option>
+                <option value="ZONA"></option>
+                <option value="BATERIA"></option>
+            </datalist>
+        </label>
+        <label>Mensaje
+            <textarea name="mensaje" rows="3" th:text="${alerta.mensaje}"
+                      placeholder="Impacto de 950 N en el hombro"></textarea>
+        </label>
+        <label>Umbral superado (N)
+            <input type="number" step="any" name="umbralSuperado"
+                   th:value="${alerta.umbralSuperado > 0} ? ${alerta.umbralSuperado} : ''" placeholder="800"/>
+        </label>
+        <label>Impacto que la origina (opcional)
+            <select name="impactoId">
+                <option value="">Sin impacto asociado</option>
+                <option th:each="i : ${impactos}" th:value="${i.id}"
+                        th:selected="${alerta.impactoId != null and alerta.impactoId == i.id}"
+                        th:text="'#' + ${i.id} + ' · ' + ${i.deportista} + ' · ' + ${i.fuerza} + ' N · ' + ${i.zonaCuerpo}"></option>
+            </select>
+        </label>
+        <div class="botones">
+            <button class="btn verde" type="submit">Crear alerta</button>
+            <a class="btn secundario" th:href="@{/web/alertas}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
