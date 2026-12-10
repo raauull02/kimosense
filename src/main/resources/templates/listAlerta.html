@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Alertas')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+<main>
+    <h1>Alertas</h1>
+    <p class="sub">Notificaciones generadas cuando un impacto supera un umbral de riesgo.</p>
+
+    <div class="aviso ok" th:if="${ok != null}" th:text="${ok}"></div>
+    <div class="aviso error" th:if="${error != null}" th:text="${error}"></div>
+
+    <div class="barra">
+        <div class="filtro">
+            <a class="btn secundario" th:href="@{/web/alertas}">Todas</a>
+            <a class="btn secundario" th:href="@{/web/alertas(leida=false)}">Sin leer</a>
+            <a class="btn secundario" th:href="@{/web/alertas(leida=true)}">Leidas</a>
+        </div>
+        <a class="btn verde" th:href="@{/web/alertas/nueva}">Nueva alerta</a>
+    </div>
+
+    <div class="vacio" th:if="${#lists.isEmpty(alertas)}">No hay alertas.</div>
+
+    <table th:unless="${#lists.isEmpty(alertas)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Mensaje</th>
+            <th>Umbral</th>
+            <th>Impacto</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Operaciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="alerta : ${alertas}">
+            <td th:text="${alerta.id}"></td>
+            <td th:text="${alerta.tipo}"></td>
+            <td th:text="${alerta.mensaje}"></td>
+            <td th:text="${alerta.umbralSuperado}"></td>
+            <td th:text="${alerta.impactoId != null} ? '#' + ${alerta.impactoId} : '-'"></td>
+            <td th:text="${alerta.fechaEmision != null} ? ${#temporals.format(alerta.fechaEmision, 'dd/MM/yyyy HH:mm')} : '-'"></td>
+            <td>
+                <span class="insignia leida" th:if="${alerta.leida}">Leida</span>
+                <span class="insignia pendiente" th:unless="${alerta.leida}">Pendiente</span>
+            </td>
+            <td class="acciones">
+                <form th:unless="${alerta.leida}" th:action="@{/web/alertas/{id}/leida(id=${alerta.id})}" method="post">
+                    <button class="btn pequeno verde" type="submit">Marcar leida</button>
+                </form>
+                <a class="btn pequeno secundario" th:href="@{/web/alertas/{id}/editar(id=${alerta.id})}">Editar</a>
+                <form th:action="@{/web/alertas/{id}/borrar(id=${alerta.id})}" method="post"
+                      onsubmit="return confirm('¿Borrar esta alerta?');">
+                    <button class="btn pequeno peligro" type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

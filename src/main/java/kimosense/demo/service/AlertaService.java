@@ -59,7 +59,8 @@ public class AlertaService {
         buscar(id);
         repository.deleteById(id);
     }
-
+    // Comprueba que la alerta tiene tipo y mensaje. Si falta alguno,
+    // devuelve un 400 (solicitud incorrecta) con un mensaje explicativo.
     private void validar(Alerta alerta) {
         if (alerta.getTipo() == null || alerta.getTipo().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El tipo de alerta es obligatorio");
