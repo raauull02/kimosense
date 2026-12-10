@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Nuevo impacto')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+<main>
+    <h1>Registrar impacto</h1>
+    <p class="sub">Introduce los datos del impacto. La fecha y la hora se ponen automaticamente.</p>
+
+    <div class="aviso error" th:if="${error != null}" th:text="${error}"></div>
+
+    <form class="formulario" th:action="@{/web/impactos}" method="post">
+        <label>Deportista
+            <input type="text" name="deportista" th:value="${impacto.deportista}" placeholder="Carlos Perez"/>
+        </label>
+        <label>Fuerza (N)
+            <input type="number" step="any" name="fuerza"
+                   th:value="${impacto.fuerza > 0} ? ${impacto.fuerza} : ''" placeholder="950"/>
+        </label>
+        <label>Zona del cuerpo
+            <input type="text" name="zonaCuerpo" th:value="${impacto.zonaCuerpo}" placeholder="hombro"/>
+        </label>
+        <div class="botones">
+            <button class="btn verde" type="submit">Guardar impacto</button>
+            <a class="btn secundario" th:href="@{/web/impactos}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
