@@ -55,6 +55,8 @@ public class ImpactoService {
         repository.deleteById(id);
     }
 
+    // Comprueba que la fuerza sea mayor que 0 y que la zona del cuerpo no este vacia.
+// Si no se cumple, devuelve un 400 (solicitud incorrecta) con un mensaje explicativo.
     private void validar(Impacto impacto) {
         if (impacto.getFuerza() <= 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fuerza debe ser mayor que 0");
