@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Impactos')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+<main>
+    <h1>Impactos registrados</h1>
+    <p class="sub">Impactos medidos por los sensores del kimono, con su fuerza y la zona del cuerpo.</p>
+
+    <div class="aviso ok" th:if="${ok != null}" th:text="${ok}"></div>
+    <div class="aviso error" th:if="${error != null}" th:text="${error}"></div>
+
+    <div class="barra">
+        <form class="filtro" th:action="@{/web/impactos}" method="get">
+            <input type="text" name="zona" th:value="${zona}" placeholder="Zona del cuerpo (p. ej. hombro)"/>
+            <button class="btn" type="submit">Filtrar</button>
+            <a class="btn secundario" th:href="@{/web/impactos}">Quitar filtro</a>
+        </form>
+        <a class="btn verde" th:href="@{/web/impactos/nuevo}">Nuevo impacto</a>
+    </div>
+
+    <div class="vacio" th:if="${#lists.isEmpty(impactos)}">No hay impactos registrados.</div>
+
+    <table th:unless="${#lists.isEmpty(impactos)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Deportista</th>
+            <th>Fuerza (N)</th>
+            <th>Zona</th>
+            <th>Fecha y hora</th>
+            <th>Operaciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="impacto : ${impactos}">
+            <td th:text="${impacto.id}"></td>
+            <td th:text="${impacto.deportista}"></td>
+            <td th:text="${impacto.fuerza}"></td>
+            <td th:text="${impacto.zonaCuerpo}"></td>
+            <td th:text="${impacto.instante != null} ? ${#temporals.format(impacto.instante, 'dd/MM/yyyy HH:mm:ss')} : '-'"></td>
+            <td class="acciones">
+                <a class="btn pequeno secundario" th:href="@{/web/impactos/{id}/editar(id=${impacto.id})}">Editar</a>
+                <form th:action="@{/web/impactos/{id}/borrar(id=${impacto.id})}" method="post"
+                      onsubmit="return confirm('¿Borrar este impacto?');">
+                    <button class="btn pequeno peligro" type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

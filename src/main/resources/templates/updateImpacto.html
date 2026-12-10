@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Editar impacto')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+<main>
+    <h1>Editar impacto <span th:text="'#' + ${impacto.id}"></span></h1>
+    <p class="sub">Modifica los datos del impacto y guarda los cambios.</p>
+
+    <div class="aviso error" th:if="${error != null}" th:text="${error}"></div>
+
+    <form class="formulario" th:action="@{/web/impactos/{id}/editar(id=${impacto.id})}" method="post">
+        <label>Deportista
+            <input type="text" name="deportista" th:value="${impacto.deportista}"/>
+        </label>
+        <label>Fuerza (N)
+            <input type="number" step="any" name="fuerza"
+                   th:value="${impacto.fuerza > 0} ? ${impacto.fuerza} : ''"/>
+        </label>
+        <label>Zona del cuerpo
+            <input type="text" name="zonaCuerpo" th:value="${impacto.zonaCuerpo}"/>
+        </label>
+        <div class="botones">
+            <button class="btn" type="submit">Guardar cambios</button>
+            <a class="btn secundario" th:href="@{/web/impactos}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
