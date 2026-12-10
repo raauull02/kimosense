@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+<main>
+    <h1>KimoSense</h1>
+    <p class="sub">Sistema de sensores en el kimono de judo para registrar impactos y avisar de las situaciones de riesgo.</p>
+
+    <div class="tarjetas">
+        <div class="tarjeta">
+            <h2>Visualizar impactos</h2>
+            <div class="numero" th:text="${totalImpactos}">0</div>
+            <p>impactos registrados por el kimono.</p>
+            <a class="btn" th:href="@{/web/impactos}">Ver impactos</a>
+            <a class="btn secundario" th:href="@{/web/impactos/nuevo}">Registrar impacto</a>
+        </div>
+        <div class="tarjeta">
+            <h2>Notificar alertas</h2>
+            <div class="numero" th:text="${alertasSinLeer}">0</div>
+            <p>alertas pendientes de leer.</p>
+            <a class="btn" th:href="@{/web/alertas}">Ver alertas</a>
+            <a class="btn secundario" th:href="@{/web/alertas/nueva}">Crear alerta</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

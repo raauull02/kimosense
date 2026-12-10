@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Trozos reutilizables: cabecera y menu de navegacion. No se visita directamente. -->
+<head th:fragment="cabecera(titulo)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${titulo} + ' · KimoSense'">KimoSense</title>
+    <link rel="stylesheet" th:href="@{/kimosense.css}"/>
+</head>
+<body>
+<nav th:fragment="menu" class="menu">
+    <a class="marca" th:href="@{/}">Kimo<span>Sense</span></a>
+    <a th:href="@{/web/impactos}">Impactos</a>
+    <a th:href="@{/web/alertas}">Alertas</a>
+</nav>
+</body>
+</html>
